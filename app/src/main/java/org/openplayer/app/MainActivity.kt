@@ -391,7 +391,7 @@ class MainActivity : AppCompatActivity() {
                 if (treeDir != null) titleView.text = treeDir!!.substringAfterLast('/')
                 sortButton.visibility = View.VISIBLE
                 viewButton.visibility = View.VISIBLE
-                viewButton.setImageResource(if (settings.folderGrid) R.drawable.ic_view_list else R.drawable.ic_grid)
+                viewButton.setIconRes(if (settings.folderGrid) R.drawable.ic_view_list else R.drawable.ic_grid)
                 val folders = VideoRepository.treeFolders(this, all, settings, treeDir)
                 folderAdapter.scalePercent = settings.folderScale
                 folderAdapter.textScalePercent = settings.listTextScale
@@ -474,7 +474,7 @@ class MainActivity : AppCompatActivity() {
     private fun showVideos(videos: List<VideoItem>, emptyText: String) {
         sortButton.visibility = View.VISIBLE
         viewButton.visibility = View.VISIBLE
-        viewButton.setImageResource(if (settings.gridView) R.drawable.ic_view_list else R.drawable.ic_grid)
+        viewButton.setIconRes(if (settings.gridView) R.drawable.ic_view_list else R.drawable.ic_grid)
         for (ad in listOf(listAdapter, gridAdapter)) {
             ad.fields = settings.listFields
             ad.durationOnThumb = settings.durationOnThumb

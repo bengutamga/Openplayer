@@ -1280,7 +1280,7 @@ class PlayerActivity : AppCompatActivity() {
     }
 
     private fun updatePlayButton() {
-        playButton.setImageResource(if (player.isPlaying || player.playWhenReady) R.drawable.ic_pause else R.drawable.ic_play)
+        playButton.setIconRes(if (player.isPlaying || player.playWhenReady) R.drawable.ic_pause else R.drawable.ic_play)
     }
 
     private fun updateNavButtons() {

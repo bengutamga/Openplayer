@@ -37,6 +37,18 @@ jobs:
       - name: Unit tests
         run: gradle testDebugUnitTest --stacktrace
 
+      # Lint: sonuç yayını durdurmaz, rapor artifact olarak saklanır.
+      - name: Lint
+        continue-on-error: true
+        run: gradle lintDebug --stacktrace
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: OpenPlayer-lint
+          path: app/build/reports/lint-results-debug.*
+          if-no-files-found: ignore
+
       # Dağıtılan APK, hata ayıklanabilir (debuggable) olmayan release derlemesidir.
       - name: Build release APK
         run: |

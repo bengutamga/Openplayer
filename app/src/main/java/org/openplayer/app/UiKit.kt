@@ -17,8 +17,45 @@ import android.widget.SeekBar
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 
-fun Context.iconView(res: Int, sizeDp: Int = 48, padDp: Int = 12): ImageView = ImageView(this).apply {
+/** Düğme simgesi -> ekran okuyucu açıklaması. Simge değişince [setIconRes] açıklamayı da günceller. */
+private val iconDescriptions: Map<Int, Int> = mapOf(
+    R.drawable.ic_back to R.string.a11y_back,
+    R.drawable.ic_search to R.string.a11y_search,
+    R.drawable.ic_sort to R.string.a11y_sort,
+    R.drawable.ic_grid to R.string.a11y_grid,
+    R.drawable.ic_view_list to R.string.a11y_list,
+    R.drawable.ic_more_vert to R.string.a11y_more,
+    R.drawable.ic_close to R.string.a11y_close,
+    R.drawable.ic_play to R.string.a11y_play,
+    R.drawable.ic_pause to R.string.a11y_pause,
+    R.drawable.ic_next to R.string.a11y_next,
+    R.drawable.ic_prev to R.string.a11y_prev,
+    R.drawable.ic_info to R.string.a11y_info,
+    R.drawable.ic_add to R.string.a11y_add,
+    R.drawable.ic_music_note to R.string.a11y_audio_tracks,
+    R.drawable.ic_subtitles to R.string.a11y_subtitles,
+    R.drawable.ic_lock to R.string.a11y_lock,
+    R.drawable.ic_lock_open to R.string.a11y_unlock,
+    R.drawable.ic_aspect to R.string.a11y_aspect,
+    R.drawable.ic_pip to R.string.a11y_pip,
+    R.drawable.ic_tune to R.string.a11y_tune,
+    R.drawable.ic_repeat to R.string.a11y_repeat,
+    R.drawable.ic_repeat_one to R.string.a11y_repeat_one,
+    R.drawable.ic_shuffle to R.string.a11y_shuffle,
+    R.drawable.ic_playlist_add to R.string.a11y_playlist_add,
+    R.drawable.ic_album to R.string.a11y_album,
+    R.drawable.ic_favorite to R.string.a11y_fav_on,
+    R.drawable.ic_favorite_border to R.string.a11y_fav_off,
+)
+
+/** Simgeyi ve (biliniyorsa) ekran okuyucu açıklamasını birlikte ayarlar. */
+fun ImageView.setIconRes(res: Int) {
     setImageResource(res)
+    iconDescriptions[res]?.let { contentDescription = Tx.s(it) }
+}
+
+fun Context.iconView(res: Int, sizeDp: Int = 48, padDp: Int = 12): ImageView = ImageView(this).apply {
+    setIconRes(res)
     setColorFilter(Color.WHITE)
     setPadding(dp(padDp), dp(padDp), dp(padDp), dp(padDp))
     layoutParams = LinearLayout.LayoutParams(dp(sizeDp), dp(sizeDp))

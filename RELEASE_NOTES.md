@@ -1,3 +1,13 @@
+# 1.0.0-beta25
+
+Erişilebilirlik, dışarıdan dosya açma ve belge düzeltmeleri. Derleme ve birim testleri geçti; gerçek cihazda henüz denenmedi.
+
+- **Güncelleme hatası düzeltildi:** beta23 ve beta24 aynı iç sürüm numarasını (versionCode 23) taşıyordu, Android beta24'ü beta23'ün üstüne güncelleme olarak kurmayabilirdi. Artık numara artıyor (24).
+- **Yeni:** Başka uygulamalardan ses dosyaları (audio/*), rtsp/smb/ftp adresleri ve HLS/DASH oynatma listesi adresleri OpenPlayer ile açılabilir.
+- **Yeni:** Bütün simge düğmelerinde ekran okuyucu (TalkBack) açıklaması var (12 dilde; çeviriler makine çevirisi).
+- **Düzeltildi:** README ve 12 dilin açıklamasında "parolalar şifresiz" yazıyordu; parolalar aslında Android Keystore ile şifreli saklanır. SECURITY.md eski motor adlarından arındırıldı.
+- **Geliştirici:** Manifest sözleşmesi için birim testi, CI'da Lint raporu (yayını durdurmaz).
+
 # 1.0.0-beta24
 
 GitHub kullanıcı adı değişti (avsessisozx → bengutamga). Ayarlar'daki proje bağlantısı ve lisans sayfası yeni adresi gösteriyor. Oynatma tarafında değişiklik yok; beta23'teki mpv motoru aynen duruyor.

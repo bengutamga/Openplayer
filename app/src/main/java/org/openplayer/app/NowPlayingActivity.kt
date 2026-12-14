@@ -309,7 +309,7 @@ class NowPlayingActivity : AppCompatActivity() {
     private fun updateFavorite() {
         val u = currentUri()
         val fav = u != null && PlaylistStore.isFavorite(this, PlaylistStore.MUSIC, u)
-        favButton.setImageResource(if (fav) R.drawable.ic_favorite else R.drawable.ic_favorite_border)
+        favButton.setIconRes(if (fav) R.drawable.ic_favorite else R.drawable.ic_favorite_border)
         favButton.setColorFilter(if (fav) 0xFFFF5C7A.toInt() else Color.WHITE)
     }
 
@@ -360,10 +360,10 @@ class NowPlayingActivity : AppCompatActivity() {
             wave.setSeed(track.id)
             loadLyrics(track)
         }
-        playButton.setImageResource(if (MusicController.playWhenReady) R.drawable.ic_pause else R.drawable.ic_play)
+        playButton.setIconRes(if (MusicController.playWhenReady) R.drawable.ic_pause else R.drawable.ic_play)
         (shuffleButton.getChildAt(0) as ImageView).setColorFilter(if (MusicController.shuffle) UiColors.accent else Color.WHITE)
         (repeatButton.getChildAt(0) as ImageView).apply {
-            setImageResource(if (MusicController.repeatMode == MusicQueue.REPEAT_ONE) R.drawable.ic_repeat_one else R.drawable.ic_repeat)
+            setIconRes(if (MusicController.repeatMode == MusicQueue.REPEAT_ONE) R.drawable.ic_repeat_one else R.drawable.ic_repeat)
             setColorFilter(if (MusicController.repeatMode == MusicQueue.REPEAT_OFF) Color.WHITE else UiColors.accent)
         }
         updateFavorite()

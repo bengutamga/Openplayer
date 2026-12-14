@@ -1003,7 +1003,7 @@ class MusicActivity : AppCompatActivity() {
         miniTitle.text = track.title
         miniSub.text = track.artist
         ArtLoader.load(miniArt, track, dp(96))
-        miniPlay.setImageResource(if (MusicController.playWhenReady) R.drawable.ic_pause else R.drawable.ic_play)
+        miniPlay.setIconRes(if (MusicController.playWhenReady) R.drawable.ic_pause else R.drawable.ic_play)
     }
 
     // ------------------------------------------------------------ liste
