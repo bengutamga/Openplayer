@@ -20,4 +20,4 @@ Güvenlik açığı bulursanız lütfen herkese açık issue **açmayın**. Depo
 - `usesCleartextTraffic=true`: yerel ağdaki http/WebDAV/FTP akışları için gerekli; açık metin protokollerde ağdaki
   saldırgan trafiği görebilir. Mümkünse https/SMB kullanın; uygulama bu durumda uyarı gösterir.
 - APK, herkese açık TEST anahtarıyla imzalıdır (güncellemelerin üst üste kurulması için). Mağaza dağıtımı için kendi anahtarınızı kullanın.
-- Yerel medya çözücüleri (FFmpeg/NextLib) hatalı biçimli dosyalara karşı güncel tutulmalıdır.
+- Yerel medya kütüphaneleri (mpv/FFmpeg/libass, mpv-android-lib içinde) hatalı biçimli dosyalara karşı güncel tutulmalıdır.

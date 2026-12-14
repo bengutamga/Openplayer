@@ -67,7 +67,7 @@ OpenPlayer は、広告もトラッキングもないオープンソースの An
 
 ## プライバシーとセキュリティ
 
-広告、トラッキング、解析はありません。ネットワークサーバーと OpenSubtitles のパスワードは、アプリの専用領域に**暗号化されずに**保存されます。`app/openplayer-test.jks` は公開のテスト用署名キーです。詳細は [SECURITY.md](../SECURITY.md) をご覧ください。
+広告、トラッキング、解析はありません。ネットワークサーバーと OpenSubtitles のパスワードは、アプリの専用領域にAndroid Keystore（AES-GCM）で**暗号化して**保存されます。`app/openplayer-test.jks` は公開のテスト用署名キーです。詳細は [SECURITY.md](../SECURITY.md) をご覧ください。
 
 ## ライセンス
 

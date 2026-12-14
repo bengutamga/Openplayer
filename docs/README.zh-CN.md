@@ -67,7 +67,7 @@ OpenPlayer 是一款开源的 Android 视频播放器，没有广告，也不追
 
 ## 隐私与安全
 
-无广告、无追踪、无统计分析。网络服务器和 OpenSubtitles 的密码以**未加密**形式保存在应用私有存储中。`app/openplayer-test.jks` 是公开的测试签名密钥。详情见 [SECURITY.md](../SECURITY.md)。
+无广告、无追踪、无统计分析。网络服务器和 OpenSubtitles 的密码使用 Android Keystore（AES-GCM）**加密**后保存在应用私有存储中。`app/openplayer-test.jks` 是公开的测试签名密钥。详情见 [SECURITY.md](../SECURITY.md)。
 
 ## 许可证
 

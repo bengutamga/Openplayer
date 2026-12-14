@@ -67,7 +67,7 @@ OpenPlayer는 광고와 추적이 없는 오픈 소스 안드로이드 동영상
 
 ## 개인정보 및 보안
 
-광고, 추적, 분석이 없습니다. 네트워크 서버와 OpenSubtitles 비밀번호는 앱의 비공개 저장소에 **암호화 없이** 저장됩니다. `app/openplayer-test.jks`는 공개된 테스트용 서명 키입니다. 자세한 내용은 [SECURITY.md](../SECURITY.md)를 참조하세요.
+광고, 추적, 분석이 없습니다. 네트워크 서버와 OpenSubtitles 비밀번호는 앱의 비공개 저장소에 Android Keystore(AES-GCM)로 **암호화되어** 저장됩니다. `app/openplayer-test.jks`는 공개된 테스트용 서명 키입니다. 자세한 내용은 [SECURITY.md](../SECURITY.md)를 참조하세요.
 
 ## 라이선스
 

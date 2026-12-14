@@ -95,7 +95,7 @@ No Android Studio needed: every push is built by **GitHub Actions** and the APK 
 ## Privacy and security
 
 - No ads, tracking or analytics. The app only connects to addresses you open, subtitle search and the servers you configure.
-- Network-server and OpenSubtitles passwords are stored **unencrypted** in the app's private storage.
+- Network-server and OpenSubtitles passwords are encrypted with the Android Keystore (AES-GCM) in the app's private storage.
 - `app/openplayer-test.jks` is a public **test signing key**, used so that releases can update over each other. Use your own key for store releases.
 - See [SECURITY.md](SECURITY.md) for details and how to report a vulnerability.
 

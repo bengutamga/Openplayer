@@ -67,7 +67,7 @@ Cada alteração é compilada pelo **GitHub Actions**. Localmente: JDK 17, Andro
 
 ## Privacidade e segurança
 
-Sem anúncios, rastreamento ou análises. As senhas de servidores de rede e do OpenSubtitles ficam **sem criptografia** no armazenamento privado do app. `app/openplayer-test.jks` é uma chave de assinatura de teste pública. Detalhes: [SECURITY.md](../SECURITY.md).
+Sem anúncios, rastreamento ou análises. As senhas de servidores de rede e do OpenSubtitles ficam **criptografadas** com o Android Keystore (AES-GCM) no armazenamento privado do app. `app/openplayer-test.jks` é uma chave de assinatura de teste pública. Detalhes: [SECURITY.md](../SECURITY.md).
 
 ## Licença
 

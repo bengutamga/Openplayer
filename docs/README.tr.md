@@ -69,7 +69,7 @@ Her değişiklik **GitHub Actions** ile derlenir. Yerelde: JDK 17, Android SDK v
 
 ## Gizlilik ve güvenlik
 
-Reklam, izleme veya analitik yoktur. Ağ sunucusu ve OpenSubtitles parolaları uygulamanın özel alanında **şifrelenmeden** saklanır. `app/openplayer-test.jks` herkese açık bir test imzasıdır. Ayrıntılar: [SECURITY.md](../SECURITY.md).
+Reklam, izleme veya analitik yoktur. Ağ sunucusu ve OpenSubtitles parolaları uygulamanın özel alanında Android Keystore (AES-GCM) ile **şifrelenerek** saklanır. `app/openplayer-test.jks` herkese açık bir test imzasıdır. Ayrıntılar: [SECURITY.md](../SECURITY.md).
 
 ## Lisans
 

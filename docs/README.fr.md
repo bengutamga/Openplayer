@@ -67,7 +67,7 @@ Chaque modification est compilée par **GitHub Actions**. En local : JDK 17, And
 
 ## Confidentialité et sécurité
 
-Aucune publicité, aucun suivi, aucune analyse. Les mots de passe des serveurs réseau et d'OpenSubtitles sont stockés **en clair** dans l'espace privé de l'application. `app/openplayer-test.jks` est une clé de signature de test publique. Détails : [SECURITY.md](../SECURITY.md).
+Aucune publicité, aucun suivi, aucune analyse. Les mots de passe des serveurs réseau et d'OpenSubtitles sont **chiffrés** avec Android Keystore (AES-GCM) et stockés dans l'espace privé de l'application. `app/openplayer-test.jks` est une clé de signature de test publique. Détails : [SECURITY.md](../SECURITY.md).
 
 ## Licence
 

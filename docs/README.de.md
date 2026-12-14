@@ -67,7 +67,7 @@ Jede Änderung wird von **GitHub Actions** gebaut. Lokal: JDK 17, Android SDK un
 
 ## Datenschutz und Sicherheit
 
-Keine Werbung, kein Tracking, keine Analyse. Passwörter für Netzwerkserver und OpenSubtitles werden **unverschlüsselt** im privaten App-Speicher abgelegt. `app/openplayer-test.jks` ist ein öffentlicher Test-Signaturschlüssel. Details: [SECURITY.md](../SECURITY.md).
+Keine Werbung, kein Tracking, keine Analyse. Passwörter für Netzwerkserver und OpenSubtitles werden mit dem Android Keystore (AES-GCM) **verschlüsselt** im privaten App-Speicher abgelegt. `app/openplayer-test.jks` ist ein öffentlicher Test-Signaturschlüssel. Details: [SECURITY.md](../SECURITY.md).
 
 ## Lizenz
 

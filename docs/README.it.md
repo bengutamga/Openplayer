@@ -67,7 +67,7 @@ Ogni modifica viene compilata da **GitHub Actions**. In locale: JDK 17, Android 
 
 ## Privacy e sicurezza
 
-Nessuna pubblicità, tracciamento o analisi. Le password dei server di rete e di OpenSubtitles sono salvate **non cifrate** nella memoria privata dell'app. `app/openplayer-test.jks` è una chiave di firma di test pubblica. Dettagli: [SECURITY.md](../SECURITY.md).
+Nessuna pubblicità, tracciamento o analisi. Le password dei server di rete e di OpenSubtitles sono **cifrate** con Android Keystore (AES-GCM) e salvate nella memoria privata dell'app. `app/openplayer-test.jks` è una chiave di firma di test pubblica. Dettagli: [SECURITY.md](../SECURITY.md).
 
 ## Licenza
 
