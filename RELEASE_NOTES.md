@@ -1,6 +1,6 @@
 # 1.0.0-beta25
 
-Erişilebilirlik, dışarıdan dosya açma ve belge düzeltmeleri. Derleme ve birim testleri geçti; gerçek cihazda henüz denenmedi.
+Erişilebilirlik, dışarıdan dosya açma ve belge düzeltmeleri. Derleme, 181 birim testi ve Android 14 emülatöründe 490 adımlık gezinme/oynatma testi (çökme yok) geçti. Gerçek telefonda denenmedi. Emülatör testindeki 4 işlev adımı (uzun basınca 2x, devam et sorusu, sarma düğmeleri) önceki sürümde de aynı şekilde başarısız görünüyor; bu sürümde değişmedi, ayrıca incelenecek.
 
 - **Güncelleme hatası düzeltildi:** beta23 ve beta24 aynı iç sürüm numarasını (versionCode 23) taşıyordu, Android beta24'ü beta23'ün üstüne güncelleme olarak kurmayabilirdi. Artık numara artıyor (24).
 - **Yeni:** Başka uygulamalardan ses dosyaları (audio/*), rtsp/smb/ftp adresleri ve HLS/DASH oynatma listesi adresleri OpenPlayer ile açılabilir.
