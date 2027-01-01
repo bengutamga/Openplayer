@@ -1115,4 +1115,8 @@
     <string name="a11y_shuffle">Aléatoire</string>
     <string name="a11y_playlist_add">Ajouter à la liste</string>
     <string name="a11y_album">Albums</string>
+    <string name="subtitle_export_menu">💾  Enregistrer les sous-titres</string>
+    <string name="subtitle_export_title">Fichier de sous-titres</string>
+    <string name="subtitle_export_done">Enregistré dans :\n%1$s</string>
+    <string name="subtitle_export_failed">Impossible d’enregistrer le fichier dans le dossier de la vidéo ou dans Téléchargements.</string>
 </resources>

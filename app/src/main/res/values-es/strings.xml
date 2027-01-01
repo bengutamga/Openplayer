@@ -1115,4 +1115,8 @@
     <string name="a11y_shuffle">Aleatorio</string>
     <string name="a11y_playlist_add">Añadir a lista</string>
     <string name="a11y_album">Álbumes</string>
+    <string name="subtitle_export_menu">💾  Guardar subtítulos en el dispositivo</string>
+    <string name="subtitle_export_title">Archivo de subtítulos</string>
+    <string name="subtitle_export_done">Guardado en:\n%1$s</string>
+    <string name="subtitle_export_failed">No se pudo guardar el archivo ni en la carpeta del vídeo ni en Descargas.</string>
 </resources>

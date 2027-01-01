@@ -1115,4 +1115,8 @@
     <string name="a11y_shuffle">シャッフル</string>
     <string name="a11y_playlist_add">プレイリストに追加</string>
     <string name="a11y_album">アルバム</string>
+    <string name="subtitle_export_menu">💾  字幕を端末に保存</string>
+    <string name="subtitle_export_title">字幕ファイル</string>
+    <string name="subtitle_export_done">保存先:\n%1$s</string>
+    <string name="subtitle_export_failed">動画のフォルダにもダウンロードにも保存できませんでした。</string>
 </resources>

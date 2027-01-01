@@ -1115,4 +1115,8 @@
     <string name="a11y_shuffle">Shuffle</string>
     <string name="a11y_playlist_add">Add to playlist</string>
     <string name="a11y_album">Albums</string>
+    <string name="subtitle_export_menu">💾  Save subtitle to device</string>
+    <string name="subtitle_export_title">Subtitle file</string>
+    <string name="subtitle_export_done">Saved to:\n%1$s</string>
+    <string name="subtitle_export_failed">The file could not be saved to the video folder or to Downloads.</string>
 </resources>

@@ -673,6 +673,124 @@ def frame_pitch_test():
     sh("input keyevent KEYCODE_BACK"); time.sleep(1)
 
 
+def feat_log():
+    return adb("logcat", "-d", "-s", "OPFEAT:*")
+
+
+def feat(name, ok, note=""):
+    steps.append((name, "ok" if ok else "SORUN", note))
+    print(f"[{'ok' if ok else 'SORUN'}] {name} {note}", flush=True)
+
+
+def translation_test():
+    # 5b) Altyazı çevirisi: sahte OpenAI uyumlu sunucu (emülatörden 10.0.2.2 ile erişilir)
+    import threading, http.server, json as _json
+    hits = []
+
+    class Mock(http.server.BaseHTTPRequestHandler):
+        def log_message(self, *a): pass
+        def do_POST(self):
+            body = self.rfile.read(int(self.headers.get("Content-Length", 0) or 0))
+            hits.append(self.path)
+            try:
+                msgs = _json.loads(body)["messages"]
+                arr = _json.loads(msgs[-1]["content"])
+                out = ["ÇEVİRİ: " + str(x) for x in arr]
+            except Exception:
+                out = ["ÇEVİRİ"]
+            resp = _json.dumps({"choices": [{"message": {"role": "assistant", "content": _json.dumps(out, ensure_ascii=False)}}]}).encode()
+            self.send_response(200); self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(resp))); self.end_headers(); self.wfile.write(resp)
+
+    srv = http.server.ThreadingHTTPServer(("0.0.0.0", 18080), Mock)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    try:
+        write_prefs({"tr_provider": ("string", "openai"), "tr_url": ("string", "http://10.0.2.2:18080/v1"),
+                     "tr_model": ("string", "test-model"), "tr_target": ("string", "tr"), "tr_source": ("string", "en")})
+        play("/sdcard/Movies/Test/Yatay video.mp4")
+        time.sleep(3)
+        w, h = cur_size(); tap((w // 2, h // 2)); time.sleep(1.2)
+        c = find_text_any(dump(), "Altyazı")
+        feat("Çeviri: altyazı simgesi bulundu", c is not None)
+        if c:
+            tap(c); time.sleep(1.2)
+            root = dump(); shot("Altyazı menüsü (çeviri girişi)")
+            c = find_contains(root, "Altyazıyı çevir")
+            feat("Çeviri: menüde 'Altyazıyı çevir' var", c is not None, " | ".join(texts(root)[:14]))
+            if c:
+                tap(c); time.sleep(1.2)
+                root = dump(); shot("Çeviri dil seçimi")
+                c = find_contains(root, "Türkçe")
+                if c:
+                    tap(c)
+                time.sleep(8)
+                shot("Çeviri sonrası")
+                files = sh(f"run-as {PKG} sh -c \"ls files/subtitles 2>&1\"")
+                feat("Çeviri: .tr.srt dosyası yazıldı", ".tr.srt" in files, files.strip()[-160:])
+                feat("Çeviri: sahte sunucu istek aldı", len(hits) > 0, str(hits[:3]))
+                if ".tr.srt" in files:
+                    content = sh(f"run-as {PKG} sh -c 'cat files/subtitles/*.tr.srt'")
+                    feat("Çeviri: dosyada çevrilmiş metin var", "ÇEVİRİ" in content, content.strip()[:120])
+                shot("Kayıt yeri penceresi")
+                shown = " | ".join(texts(dump()))
+                feat("Kayıt: kaydedilen yer ekranda", "Yatay video.tr" in shown, shown[:200])
+                side = sh("cat '/sdcard/Movies/Test/Yatay video.tr.srt' 2>&1")
+                feat("Kayıt: videonun yanında .tr.srt var", "ÇEVİRİ" in side, side.strip()[:120])
+                orig = sh("cat '/sdcard/Movies/Test/Yatay video.srt'")
+                feat("Kayıt: eski altyazı bozulmadı", "Merhaba" in orig and "ÇEVİRİ" not in orig)
+
+        # İzin yokken videonun yanına yazılamaz: menüden kaydet -> İndirilenler/OpenPlayer
+        sh("rm -f '/sdcard/Movies/Test/Yatay video.tr.srt'")
+        sh(f"appops set {PKG} MANAGE_EXTERNAL_STORAGE deny")
+        sh("rm -rf /sdcard/Download/OpenPlayer")
+        play("/sdcard/Movies/Test/Yatay video.mp4")
+        time.sleep(3)
+        w, h = cur_size(); tap((w // 2, h // 2)); time.sleep(1.2)
+        c = find_text_any(dump(), "Altyazı")
+        if c:
+            tap(c); time.sleep(1.2)
+        root = dump(); shot("Altyazı menüsü (dışarı kaydet)")
+        c = find_contains(root, "dışarı kaydet")
+        for _ in range(3):
+            if c:
+                break
+            sh(f"input swipe {w//2} {int(h*0.7)} {w//2} {int(h*0.3)} 400"); time.sleep(1)
+            c = find_contains(dump(), "dışarı kaydet")
+        feat("Kayıt: menüde 'dışarı kaydet' var", c is not None, " | ".join(texts(root)[:14]))
+        if c:
+            tap(c); time.sleep(3)
+            shot("İndirilenler'e kayıt penceresi")
+            shown = " | ".join(texts(dump()))
+            files = sh("ls /sdcard/Download/OpenPlayer 2>&1; cat /sdcard/Download/OpenPlayer/*.srt 2>&1")
+            feat("Kayıt: izin yokken İndirilenler'e yazıldı", ".tr.srt" in files and "ÇEVİRİ" in files, files.strip()[:160] + " || " + shown[:120])
+        sh(f"appops set {PKG} MANAGE_EXTERNAL_STORAGE allow")
+    finally:
+        srv.shutdown()
+    sh("input keyevent KEYCODE_BACK"); time.sleep(1)
+    check_crash("Altyazı çevirisi")
+
+
+if os.environ.get("SMOKE_ONLY") == "ceviri":
+    # Yalnız altyazı çevirisi + dışarı kaydetme (commit mesajında [ceviri]).
+    try:
+        translation_test()
+    except Exception:
+        import traceback
+        print(traceback.format_exc(), flush=True)
+        steps.append(("Çeviri testi yarıda kaldı", "SORUN", traceback.format_exc().strip().splitlines()[-1][:300]))
+    check_crash("Çeviri testi sonu")
+    logcat.terminate()
+    with open(f"{OUT}/steps.tsv", "w") as fh:
+        for st in steps:
+            fh.write("\t".join(st) + "\n")
+    with open(f"{OUT}/crashes.txt", "w") as fh:
+        for st, txt in crashes:
+            fh.write(f"===== ADIM: {st}\n{txt}\n\n")
+        fh.write("===== ÇÖKME TAMPONU\n" + adb("logcat", "-d", "-b", "crash"))
+    open(f"{OUT}/report.md", "w").write(f"# Çeviri testi\nAdım: {len(steps)}  Çökme: {len(crashes)}\n")
+    sys.exit(0)
+
+
 if os.environ.get("SMOKE_ONLY") == "ray":
     # Yalnız kısayol satırı testi (~10 dk): commit mesajına [ray] yazılınca çalışır.
     try:
@@ -912,15 +1030,6 @@ sh(f"pm grant {PKG} android.permission.READ_MEDIA_VIDEO")
 
 checkpoint("temel akışlar")
 # ---------------------------------------------------------------- beta11 özellik testleri
-def feat_log():
-    return adb("logcat", "-d", "-s", "OPFEAT:*")
-
-
-def feat(name, ok, note=""):
-    steps.append((name, "ok" if ok else "SORUN", note))
-    print(f"[{'ok' if ok else 'SORUN'}] {name} {note}", flush=True)
-
-
 def resumed_activity():
     return sh("dumpsys activity activities | grep -m1 -E 'mResumedActivity|topResumedActivity'")
 
@@ -999,58 +1108,7 @@ def feature_tests():
     feat("Bitince listeye döndü", "PlayerActivity" not in r3, r3.strip()[-120:])
     record("Bitince listeye dön", 1)
 
-    # 5b) Altyazı çevirisi: sahte OpenAI uyumlu sunucu (emülatörden 10.0.2.2 ile erişilir)
-    import threading, http.server, json as _json
-    hits = []
-
-    class Mock(http.server.BaseHTTPRequestHandler):
-        def log_message(self, *a): pass
-        def do_POST(self):
-            body = self.rfile.read(int(self.headers.get("Content-Length", 0) or 0))
-            hits.append(self.path)
-            try:
-                msgs = _json.loads(body)["messages"]
-                arr = _json.loads(msgs[-1]["content"])
-                out = ["ÇEVİRİ: " + str(x) for x in arr]
-            except Exception:
-                out = ["ÇEVİRİ"]
-            resp = _json.dumps({"choices": [{"message": {"role": "assistant", "content": _json.dumps(out, ensure_ascii=False)}}]}).encode()
-            self.send_response(200); self.send_header("Content-Type", "application/json")
-            self.send_header("Content-Length", str(len(resp))); self.end_headers(); self.wfile.write(resp)
-
-    srv = http.server.ThreadingHTTPServer(("0.0.0.0", 18080), Mock)
-    threading.Thread(target=srv.serve_forever, daemon=True).start()
-    try:
-        write_prefs({"tr_provider": ("string", "openai"), "tr_url": ("string", "http://10.0.2.2:18080/v1"),
-                     "tr_model": ("string", "test-model"), "tr_target": ("string", "tr"), "tr_source": ("string", "en")})
-        play("/sdcard/Movies/Test/Yatay video.mp4")
-        time.sleep(3)
-        w, h = cur_size(); tap((w // 2, h // 2)); time.sleep(1.2)
-        c = find_text_any(dump(), "Altyazı")
-        feat("Çeviri: altyazı simgesi bulundu", c is not None)
-        if c:
-            tap(c); time.sleep(1.2)
-            root = dump(); shot("Altyazı menüsü (çeviri girişi)")
-            c = find_contains(root, "Altyazıyı çevir")
-            feat("Çeviri: menüde 'Altyazıyı çevir' var", c is not None, " | ".join(texts(root)[:14]))
-            if c:
-                tap(c); time.sleep(1.2)
-                root = dump(); shot("Çeviri dil seçimi")
-                c = find_contains(root, "Türkçe")
-                if c:
-                    tap(c)
-                time.sleep(8)
-                shot("Çeviri sonrası")
-                files = sh(f"run-as {PKG} sh -c \"ls files/subtitles 2>&1\"")
-                feat("Çeviri: .tr.srt dosyası yazıldı", ".tr.srt" in files, files.strip()[-160:])
-                feat("Çeviri: sahte sunucu istek aldı", len(hits) > 0, str(hits[:3]))
-                if ".tr.srt" in files:
-                    content = sh(f"run-as {PKG} sh -c 'cat files/subtitles/*.tr.srt'")
-                    feat("Çeviri: dosyada çevrilmiş metin var", "ÇEVİRİ" in content, content.strip()[:120])
-    finally:
-        srv.shutdown()
-    sh("input keyevent KEYCODE_BACK"); time.sleep(1)
-    check_crash("Altyazı çevirisi")
+    translation_test()
 
     # 5c) beta14: kısayol rayı, klasör ızgarası, kenar şeridi
     rail_test()

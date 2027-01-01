@@ -1115,4 +1115,8 @@
     <string name="a11y_shuffle">Aleatório</string>
     <string name="a11y_playlist_add">Adicionar à lista</string>
     <string name="a11y_album">Álbuns</string>
+    <string name="subtitle_export_menu">💾  Salvar legendas no dispositivo</string>
+    <string name="subtitle_export_title">Arquivo de legendas</string>
+    <string name="subtitle_export_done">Salvo em:\n%1$s</string>
+    <string name="subtitle_export_failed">Não foi possível salvar o arquivo na pasta do vídeo nem em Downloads.</string>
 </resources>

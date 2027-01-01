@@ -1115,4 +1115,8 @@
     <string name="a11y_shuffle">Karıştır</string>
     <string name="a11y_playlist_add">Çalma listesine ekle</string>
     <string name="a11y_album">Albümler</string>
+    <string name="subtitle_export_menu">💾  Altyazıyı dışarı kaydet</string>
+    <string name="subtitle_export_title">Altyazı dosyası</string>
+    <string name="subtitle_export_done">Kaydedildiği yer:\n%1$s</string>
+    <string name="subtitle_export_failed">Dosya ne videonun yanına ne de İndirilenler klasörüne kaydedilebildi.</string>
 </resources>

@@ -1115,4 +1115,8 @@
     <string name="a11y_shuffle">Перемешать</string>
     <string name="a11y_playlist_add">В плейлист</string>
     <string name="a11y_album">Альбомы</string>
+    <string name="subtitle_export_menu">💾  Сохранить субтитры на устройство</string>
+    <string name="subtitle_export_title">Файл субтитров</string>
+    <string name="subtitle_export_done">Сохранено:\n%1$s</string>
+    <string name="subtitle_export_failed">Не удалось сохранить файл ни в папку с видео, ни в «Загрузки».</string>
 </resources>

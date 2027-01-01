@@ -1115,4 +1115,8 @@
     <string name="a11y_shuffle">Casuale</string>
     <string name="a11y_playlist_add">Aggiungi alla playlist</string>
     <string name="a11y_album">Album</string>
+    <string name="subtitle_export_menu">💾  Salva sottotitoli sul dispositivo</string>
+    <string name="subtitle_export_title">File dei sottotitoli</string>
+    <string name="subtitle_export_done">Salvato in:\n%1$s</string>
+    <string name="subtitle_export_failed">Impossibile salvare il file nella cartella del video o in Download.</string>
 </resources>

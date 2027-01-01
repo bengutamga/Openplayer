@@ -1115,4 +1115,8 @@
     <string name="a11y_shuffle">随机播放</string>
     <string name="a11y_playlist_add">添加到播放列表</string>
     <string name="a11y_album">专辑</string>
+    <string name="subtitle_export_menu">💾  将字幕保存到设备</string>
+    <string name="subtitle_export_title">字幕文件</string>
+    <string name="subtitle_export_done">已保存到：\n%1$s</string>
+    <string name="subtitle_export_failed">无法将文件保存到视频所在文件夹或“下载”文件夹。</string>
 </resources>

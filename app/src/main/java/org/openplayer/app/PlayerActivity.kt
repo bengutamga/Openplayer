@@ -603,7 +603,7 @@ class PlayerActivity : AppCompatActivity() {
     }
 
     /** Özel klasördeki (kasa) bir dosya mı? */
-    private fun isVaultUri(uri: Uri?): Boolean =
+    fun isVaultUri(uri: Uri?): Boolean =
         uri?.scheme == "file" && uri.path?.let { Vault.isVaultFile(this, File(it)) } == true
 
     private var vaultSecure = false

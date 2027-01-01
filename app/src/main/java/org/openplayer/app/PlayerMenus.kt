@@ -285,6 +285,10 @@ class PlayerMenus(private val a: PlayerActivity) {
         entries += Tx.s(R.string.playermenu_addfile) to { a.pickSubtitleFile() }
         entries += Tx.s(R.string.playermenu_015) to { showOnlineSearch() }
         entries += Tx.s(R.string.playermenu_016) to { showTranslate() }
+        val exportable = privateSubtitleFile()
+        if (exportable != null && !a.isVaultUri(a.currentUri)) {
+            entries += Tx.s(R.string.subtitle_export_menu) to { exportCurrentSubtitle(exportable) }
+        }
         entries += Tx.s(R.string.playermenu_017) to { showSubtitleSync() }
         if (sub.mode == SubtitleController.Mode.EXTERNAL) entries += Tx.s(R.string.playermenu_sync_pick) to { showSyncPick() }
         entries += Tx.s(R.string.playermenu_style) to { showSubtitleStyle() }
@@ -704,11 +708,14 @@ class PlayerMenus(private val a: PlayerActivity) {
                 val file = File(SubtitleFiles.downloadDir(a), UriGuard.safeFileName(base, 70) + "." + cfg.target + ".srt")
                 file.writeText(SrtWriter.write(out), Charsets.UTF_8)
                 SubtitleFiles.pruneDownloads(a)
+                // Kasadaki videonun adı kasa dışına sızmasın.
+                val exported = if (a.isVaultUri(uri)) null else SubtitleExport.export(a.applicationContext, uri, file, cfg.target)
                 BugReport.noteTranslate(a, Tx.s(R.string.playermenu_060, lastDone, lastTotal, header) + tr.log.takeLast(40).joinToString("\n"))
                 a.runOnUiThread {
                     dialog.dismiss()
                     a.loadExternalSubtitle(file)
                     a.toast(Tx.s(R.string.playermenu_061, out.size))
+                    if (!a.isVaultUri(uri)) showExportResult(exported)
                 }
             } catch (e: TranslateCancelled) {
                 saveCache(cFile, cache)
@@ -734,6 +741,30 @@ class PlayerMenus(private val a: PlayerActivity) {
                 }
             }
         }.start()
+    }
+
+    private fun showExportResult(path: String?) {
+        if (a.isFinishing || a.isDestroyed) return
+        a.showMessage(
+            Tx.s(R.string.subtitle_export_title),
+            if (path != null) Tx.s(R.string.subtitle_export_done, path) else Tx.s(R.string.subtitle_export_failed)
+        )
+    }
+
+    /** Yüklü harici altyazıyı (daha önce çevrilmiş olanlar dahil) dışarı kaydeder. */
+    private fun exportCurrentSubtitle(source: File) {
+        val uri = a.currentUri
+        Thread {
+            val path = SubtitleExport.export(a.applicationContext, uri, source)
+            a.runOnUiThread { showExportResult(path) }
+        }.start()
+    }
+
+    /** Uygulamanın özel klasöründeki yüklü altyazı; videonun yanındakiler zaten dışarıda olduğu için null. */
+    private fun privateSubtitleFile(): File? {
+        if (a.subtitles.mode != SubtitleController.Mode.EXTERNAL) return null
+        val name = a.subtitles.externalName ?: return null
+        return File(SubtitleFiles.downloadDir(a), name).takeIf { it.isFile }
     }
 
     // ------------------------------------------------------------ çevrimiçi altyazı

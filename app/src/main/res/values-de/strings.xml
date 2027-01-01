@@ -1115,4 +1115,8 @@
     <string name="a11y_shuffle">Zufall</string>
     <string name="a11y_playlist_add">Zur Playlist hinzufügen</string>
     <string name="a11y_album">Alben</string>
+    <string name="subtitle_export_menu">💾  Untertitel auf dem Gerät speichern</string>
+    <string name="subtitle_export_title">Untertiteldatei</string>
+    <string name="subtitle_export_done">Gespeichert unter:\n%1$s</string>
+    <string name="subtitle_export_failed">Die Datei konnte weder im Videoordner noch unter Downloads gespeichert werden.</string>
 </resources>

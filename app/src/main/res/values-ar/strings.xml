@@ -1115,4 +1115,8 @@
     <string name="a11y_shuffle">عشوائي</string>
     <string name="a11y_playlist_add">إضافة إلى القائمة</string>
     <string name="a11y_album">الألبومات</string>
+    <string name="subtitle_export_menu">💾  حفظ الترجمة النصية على الجهاز</string>
+    <string name="subtitle_export_title">ملف الترجمة النصية</string>
+    <string name="subtitle_export_done">تم الحفظ في:\n%1$s</string>
+    <string name="subtitle_export_failed">تعذّر حفظ الملف في مجلد الفيديو أو في التنزيلات.</string>
 </resources>

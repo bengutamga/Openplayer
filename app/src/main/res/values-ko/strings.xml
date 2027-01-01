@@ -1115,4 +1115,8 @@
     <string name="a11y_shuffle">셔플</string>
     <string name="a11y_playlist_add">재생목록에 추가</string>
     <string name="a11y_album">앨범</string>
+    <string name="subtitle_export_menu">💾  자막을 기기에 저장</string>
+    <string name="subtitle_export_title">자막 파일</string>
+    <string name="subtitle_export_done">저장 위치:\n%1$s</string>
+    <string name="subtitle_export_failed">동영상 폴더와 다운로드 폴더 모두에 저장할 수 없습니다.</string>
 </resources>
