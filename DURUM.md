@@ -5,6 +5,13 @@
 
 Son güncelleme: 2026-11-07 · Son sürüm: **v1.0.0-beta23** (2026-11-08, ön sürüm, mpv motoru)
 
+## Devam noktası (beta26: altyazıyı dışarı kaydetme) — 2027-01-01
+- Dal `claude/altyazi-disari-kaydet` (PR #17), versionCode 25. **Henüz main'e gitmedi, yayınlanmadı** (yayın için kullanıcı onayı bekleniyor).
+- Yapılan: `SubtitleExport.kt` (videonun yanı → İndirilenler/OpenPlayer), çeviri sonrası otomatik, menüde "Altyazıyı dışarı kaydet".
+- Doğrulanan (CI, Android 14 emülatör, sahte çeviri sunucusu, run 53189892401): birim testleri, derleme, 11 adım, çökme 0.
+- Doğrulanmayan: gerçek telefon, gerçek çeviri sağlayıcısı, Android 9 ve altı (İndirilenler yedeği izin yokluğundan başarısız olabilir), eski sürümün üstüne güncelleme.
+- Tam emülatör turu: etiketsiz son commit ile başladı; sonucu yayından önce oku.
+
 ## Devam noktası (mpv geçişi)
 > Kota dolup devam edilirse: önce `git fetch --all`, bu bölümü ve `claude/mpv-*` dallarını oku; bitenleri yeniden yapma.
 Güncelleme: 2026-11-07 · Plan: yerel `OpenPlayer-mpv-TEK-PROMPT.md` (hedef sürüm 1.0.0-beta23; ara sürüm yok)
