@@ -775,7 +775,7 @@ def translation_test():
         ok = tap_part("dışarı kaydet", "Menüden dışarı kaydet")
         shown = " | ".join(texts(dump()))
         count = sh("ls /sdcard/Download/OpenPlayer | wc -l").strip()
-        feat("Yedek: menüden tekrar kayıt kopya üretmedi", ok and count == "1", f"{count} | {shown[:160]}")
+        feat("Yedek: menüden tekrar kayıt kopya üretmedi", ok and count == "1" and "Kamera.tr.srt |" in shown, f"{count} | {shown[:160]}")
         sh(f"appops set {PKG} MANAGE_EXTERNAL_STORAGE allow")
     finally:
         srv.shutdown()

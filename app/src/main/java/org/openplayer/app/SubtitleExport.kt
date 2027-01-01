@@ -73,22 +73,52 @@ object SubtitleExport {
             return copyInto(dir, base, lang, ext, data)?.absolutePath
         }
         val resolver = context.contentResolver
-        val values = ContentValues().apply {
-            put(MediaStore.MediaColumns.DISPLAY_NAME, candidateName(base, lang, ext, 1))
-            // octet-stream: MediaStore adın uzantısını değiştirmez.
-            put(MediaStore.MediaColumns.MIME_TYPE, "application/octet-stream")
-            put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/OpenPlayer")
+        val collection = MediaStore.Downloads.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)
+        val folder = File(root, "OpenPlayer")
+        // Adı kendimiz seçiyoruz: MediaStore çakışmada "Film.srt (1)" yapıp uzantıyı bozuyor.
+        for (attempt in 1..99) {
+            val name = candidateName(base, lang, ext, attempt)
+            val existing = findDownload(context, collection, name)
+            if (existing != null) {
+                val same = runCatching {
+                    resolver.openInputStream(existing)?.use { it.readBytes().contentEquals(data) } ?: false
+                }.getOrDefault(false)
+                if (same) return File(folder, name).absolutePath
+                continue
+            }
+            if (File(folder, name).exists()) continue
+            val values = ContentValues().apply {
+                put(MediaStore.MediaColumns.DISPLAY_NAME, name)
+                // octet-stream: MediaStore adın uzantısını değiştirmez.
+                put(MediaStore.MediaColumns.MIME_TYPE, "application/octet-stream")
+                put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/OpenPlayer")
+            }
+            var item: Uri? = null
+            try {
+                item = resolver.insert(collection, values) ?: return null
+                (resolver.openOutputStream(item) ?: error("no stream")).use { it.write(data) }
+                // Başka uygulamaya ait aynı adlı dosya varsa MediaStore adı değiştirir; uzantı bozulduysa sonraki ad.
+                val actual = displayNameOf(context, item) ?: name
+                if (actual.endsWith(".$ext", ignoreCase = true)) return File(folder, actual).absolutePath
+                resolver.delete(item, null, null)
+            } catch (_: Exception) {
+                item?.let { runCatching { resolver.delete(it, null, null) } }
+                return null
+            }
         }
-        var item: Uri? = null
-        return try {
-            item = resolver.insert(MediaStore.Downloads.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY), values) ?: return null
-            (resolver.openOutputStream(item) ?: error("no stream")).use { it.write(data) }
-            val name = resolver.query(item, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)
-                ?.use { c -> if (c.moveToFirst()) c.getString(0) else null } ?: candidateName(base, lang, ext, 1)
-            File(File(root, "OpenPlayer"), name).absolutePath
-        } catch (_: Exception) {
-            item?.let { runCatching { resolver.delete(it, null, null) } }
-            null
-        }
+        return null
     }
+
+    private fun findDownload(context: Context, collection: Uri, name: String): Uri? = runCatching {
+        context.contentResolver.query(
+            collection, arrayOf(MediaStore.MediaColumns._ID),
+            "${MediaStore.MediaColumns.DISPLAY_NAME}=? AND ${MediaStore.MediaColumns.RELATIVE_PATH}=?",
+            arrayOf(name, Environment.DIRECTORY_DOWNLOADS + "/OpenPlayer/"), null
+        )?.use { c -> if (c.moveToFirst()) android.content.ContentUris.withAppendedId(collection, c.getLong(0)) else null }
+    }.getOrNull()
+
+    private fun displayNameOf(context: Context, uri: Uri): String? = runCatching {
+        context.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)
+            ?.use { c -> if (c.moveToFirst()) c.getString(0) else null }
+    }.getOrNull()
 }
