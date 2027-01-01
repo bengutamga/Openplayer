@@ -1,0 +1,34 @@
+Çeviri: altyazı simgesi bulundu	ok	
+Çeviri: menüde 'Altyazıyı çevir' var	ok	Altyazı | ○ Altyazıyı kapat | ● Dosya:Yatay video.srt | ＋ Dosyadan ekle… | ＋ Çevrimiçi altyazı ara… | 🌐 Altyazıyı çevir… | ⏱ Senkronizasyon (gecikme, hız)… | KAPAT
+Çeviri: .tr.srt dosyası yazıldı	ok	Yatay video.tr.srt
+Çeviri: sahte sunucu istek aldı	ok	['/v1/chat/completions']
+Çeviri: dosyada çevrilmiş metin var	ok	1
+00:00:01,000 --> 00:00:04,000
+ÇEVİRİ: Merhaba, bu bir altyazı testidir. ğüşıöç
+
+2
+00:00:05,000 --> 00:00:09,000
+ÇEVİRİ
+Kayıt: kaydedilen yer ekranda	ok	Altyazı dosyası | Kaydedildiği yer:
+/sdcard/Movies/Test/Yatay video.tr.srt | TAMAM
+Kayıt: videonun yanında .tr.srt var	ok	1
+00:00:01,000 --> 00:00:04,000
+ÇEVİRİ: Merhaba, bu bir altyazı testidir. ğüşıöç
+
+2
+00:00:05,000 --> 00:00:09,000
+ÇEVİRİ
+Kayıt: eski altyazı bozulmadı	ok	
+Yedek: İndirilenler'e yazıldı	ok	Kamera.tr.srt
+1
+00:00:01,000 --> 00:00:04,000
+ÇEVİRİ: Merhaba, bu bir altyazı testidir. ğüşıöç
+
+2
+00:00:05,000 --> 00:00:09,000
+ÇEVİRİ: İkinci satır
+italik yazı
+Yedek: ekranda İndirilenler yolu	ok	Altyazı dosyası | Kaydedildiği yer:
+/storage/emulated/0/Download/OpenPlayer/Kamera.tr.srt | TAMAM
+Yedek: menüden tekrar kayıt kopya üretmedi	SORUN	2 | Altyazı dosyası | Kaydedildiği yer:
+/storage/emulated/0/Download/OpenPlayer/Kamera.tr.srt (1) | TAMAM
