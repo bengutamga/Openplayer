@@ -707,9 +707,8 @@ def translation_test():
     try:
         write_prefs({"tr_provider": ("string", "openai"), "tr_url": ("string", "http://10.0.2.2:18080/v1"),
                      "tr_model": ("string", "test-model"), "tr_target": ("string", "tr"), "tr_source": ("string", "en")})
-        play("/sdcard/Movies/Test/Yatay video.mp4")
-        time.sleep(3)
-        w, h = cur_size(); tap((w // 2, h // 2)); time.sleep(1.2)
+        play_controls("/sdcard/Movies/Test/Yatay video.mp4")
+        w, h = cur_size()
         c = find_text_any(dump(), "Altyazı")
         feat("Çeviri: altyazı simgesi bulundu", c is not None)
         if c:
@@ -743,9 +742,8 @@ def translation_test():
         sh("rm -f '/sdcard/Movies/Test/Yatay video.tr.srt'")
         sh(f"appops set {PKG} MANAGE_EXTERNAL_STORAGE deny")
         sh("rm -rf /sdcard/Download/OpenPlayer")
-        play("/sdcard/Movies/Test/Yatay video.mp4")
-        time.sleep(3)
-        w, h = cur_size(); tap((w // 2, h // 2)); time.sleep(1.2)
+        play_controls("/sdcard/Movies/Test/Yatay video.mp4")
+        w, h = cur_size()
         c = find_text_any(dump(), "Altyazı")
         if c:
             tap(c); time.sleep(1.2)
