@@ -1,3 +1,11 @@
+# 1.0.0-beta26
+
+Çevrilen altyazı artık dışarıda da duruyor. Derleme, birim testleri ve Android 14 emülatöründe çeviri + kaydetme testi (11 adım, çökme yok) geçti. Gerçek telefonda denenmedi.
+
+- **Yeni:** Çeviri bitince altyazı videonun yanına `video-adı.tr.srt` olarak kaydedilir ve yeri ekranda yazılır. Videonun yanına yazılamazsa İndirilenler/OpenPlayer klasörüne kaydedilir. Var olan dosyanın üstüne yazılmaz.
+- **Yeni:** Altyazı menüsünde **Altyazıyı dışarı kaydet**: daha önce çevrilmiş, indirilmiş ya da eklenmiş, o an yüklü olan altyazıyı aynı yere kaydeder.
+- Özel klasördeki (kasa) videolar için dışarı kayıt yapılmaz.
+
 # 1.0.0-beta25
 
 Erişilebilirlik, dışarıdan dosya açma ve belge düzeltmeleri. Derleme, 181 birim testi ve Android 14 emülatöründe 490 adımlık gezinme/oynatma testi (çökme yok) geçti. Gerçek telefonda denenmedi. Emülatör testindeki 4 işlev adımı (uzun basınca 2x, devam et sorusu, sarma düğmeleri) önceki sürümde de aynı şekilde başarısız görünüyor; bu sürümde değişmedi, ayrıca incelenecek.
