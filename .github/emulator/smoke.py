@@ -738,29 +738,44 @@ def translation_test():
                 orig = sh("cat '/sdcard/Movies/Test/Yatay video.srt'")
                 feat("Kayıt: eski altyazı bozulmadı", "Merhaba" in orig and "ÇEVİRİ" not in orig)
 
-        # İzin yokken videonun yanına yazılamaz: menüden kaydet -> İndirilenler/OpenPlayer
-        sh("rm -f '/sdcard/Movies/Test/Yatay video.tr.srt'")
-        sh(f"appops set {PKG} MANAGE_EXTERNAL_STORAGE deny")
+        # Yazılamayan klasör (DCIM altyazı kabul etmez, izin de yok): İndirilenler/OpenPlayer'a düşmeli.
+        sh("mkdir -p /sdcard/DCIM/Test && cp /sdcard/Movies/Test/Bolumlu.mkv /sdcard/DCIM/Test/Kamera.mkv")
+        sh("content call --uri content://media --method scan_volume --arg external_primary", timeout=120)
         sh("rm -rf /sdcard/Download/OpenPlayer")
-        play_controls("/sdcard/Movies/Test/Yatay video.mp4")
-        w, h = cur_size()
-        c = find_text_any(dump(), "Altyazı")
-        if c:
-            tap(c); time.sleep(1.2)
-        root = dump(); shot("Altyazı menüsü (dışarı kaydet)")
-        c = find_contains(root, "dışarı kaydet")
-        for _ in range(3):
+        sh(f"appops set {PKG} MANAGE_EXTERNAL_STORAGE deny")
+        play_controls("/sdcard/DCIM/Test/Kamera.mkv")
+        def open_menu():
+            c = find_text_any(dump(), "Altyazı")
             if c:
-                break
-            sh(f"input swipe {w//2} {int(h*0.7)} {w//2} {int(h*0.3)} 400"); time.sleep(1)
-            c = find_contains(dump(), "dışarı kaydet")
-        feat("Kayıt: menüde 'dışarı kaydet' var", c is not None, " | ".join(texts(root)[:14]))
-        if c:
-            tap(c); time.sleep(3)
-            shot("İndirilenler'e kayıt penceresi")
-            shown = " | ".join(texts(dump()))
-            files = sh("ls /sdcard/Download/OpenPlayer 2>&1; cat /sdcard/Download/OpenPlayer/*.srt 2>&1")
-            feat("Kayıt: izin yokken İndirilenler'e yazıldı", ".tr.srt" in files and "ÇEVİRİ" in files, files.strip()[:160] + " || " + shown[:120])
+                tap(c); time.sleep(1.2)
+        def tap_part(part, shot_name=None):
+            w, h = cur_size()
+            for _ in range(4):
+                root = dump()
+                c = find_contains(root, part)
+                if c:
+                    if shot_name:
+                        shot(shot_name)
+                    tap(c); time.sleep(1.5)
+                    return True
+                sh(f"input swipe {w//2} {int(h*0.7)} {w//2} {int(h*0.3)} 400"); time.sleep(1)
+            return False
+        open_menu()
+        ok = tap_part("Altyazıyı çevir") and tap_part("(SUBRIP)", "Gömülü parça seçimi")
+        time.sleep(3)
+        ok = ok and tap_part("Türkçe")
+        time.sleep(8)
+        shot("İndirilenler'e kayıt penceresi")
+        shown = " | ".join(texts(dump()))
+        files = sh("ls /sdcard/Download/OpenPlayer 2>&1; cat /sdcard/Download/OpenPlayer/*.srt 2>&1")
+        feat("Yedek: İndirilenler'e yazıldı", ok and "Kamera.tr.srt" in files and "ÇEVİRİ" in files, files.strip()[:160])
+        feat("Yedek: ekranda İndirilenler yolu", "Download/OpenPlayer/Kamera.tr" in shown, shown[:200])
+        tap_part("TAMAM") or tap_part("Tamam")
+        open_menu()
+        ok = tap_part("dışarı kaydet", "Menüden dışarı kaydet")
+        shown = " | ".join(texts(dump()))
+        count = sh("ls /sdcard/Download/OpenPlayer | wc -l").strip()
+        feat("Yedek: menüden tekrar kayıt kopya üretmedi", ok and count == "1", f"{count} | {shown[:160]}")
         sh(f"appops set {PKG} MANAGE_EXTERNAL_STORAGE allow")
     finally:
         srv.shutdown()
